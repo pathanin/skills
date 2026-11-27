@@ -1,22 +1,32 @@
 ---
 name: ship
-description: Manual-only, invoked with /ship. Commits current changes, does a fast review, pushes, then deploys if the repo has a deploy step. With --merge on a feature branch, also opens and merges a PR into the default branch so it deploys.
+description: Manual-only, invoked with /ship. Commits current changes, has a fresh high-effort reviewer check the commit (or the PR diff with --merge), pushes, then deploys if the repo has a deploy step. With --merge on a feature branch, also opens and merges a PR into the default branch so it deploys.
 argument-hint: "[--merge] [optional commit message hint]"
 disable-model-invocation: true
 ---
 
-Commit, fast-review, push, and deploy the current repo. Invoking this command is my approval to commit and push to the current branch, including main/master, and to run the repo's production deploy. If the arguments include `--merge`, it is also my approval to merge the current feature branch into the default branch through a PR. Strip `--merge` from the arguments before using the rest as the message hint.
+Commit, review, push, and deploy the current repo. Invoking this command is my approval to commit and push to the current branch, including main/master, and to run the repo's production deploy. If the arguments include `--merge`, it is also my approval to merge the current feature branch into the default branch through a PR. Strip `--merge` from the arguments before using the rest as the message hint.
 
 1. Run `git status -sb`.
    - If HEAD is detached or the repo has no remote at all, stop and tell me.
-   - If the tree is clean and not ahead of upstream, skip to step 5 (deploy only, if applicable).
-   - If the tree is clean but ahead of upstream, skip to step 4.
-2. Stage all changes (`git add -A`), then fast-review `git diff --cached` (a quick read, no subagents). Look only for obvious bugs, leftover debug code, secrets/credentials, or files that clearly shouldn't ship (build output, .env, large binaries).
-   - Secret or clear bug: stop and tell me before committing.
+   - If the tree is clean and not ahead of upstream: with `--merge` on a feature branch, skip to step 3b (review, then merge); otherwise skip to step 5 (deploy only, if applicable).
+   - If the tree is clean but ahead of upstream, skip to step 3b.
+2. Stage all changes (`git add -A`), then skim `git diff --cached` (a quick read, no subagents) for what must never be committed: secrets/credentials, leftover debug code, or files that clearly shouldn't ship (build output, .env, large binaries). Bug-hunting is step 3b's job.
+   - Secret: stop and tell me before committing.
    - Files that shouldn't ship: unstage them and list what was left out.
    - Minor nits: one line, don't block.
 3. Commit with a concise message matching the repo's existing commit style. Message hint (may be empty, ignore `--merge`): $ARGUMENTS
    - If a pre-commit hook fails, report it and stop. Never use `--no-verify`.
+3b. Independent review, before anything leaves the machine. Pick what ships by how this repo ships:
+   - PR convention (`--merge`, or the branch already has an open PR per `gh pr view`): review the whole PR diff, `<base>...HEAD`, where `<base>` is `<remote>/<default branch>` after a `git fetch`.
+   - Direct-push convention (everything else): review the unpushed commits, `@{u}..HEAD`; with no upstream yet, `<remote>/<default branch>..HEAD`.
+   - Resolve both ends to full SHAs (`git rev-parse`) so the range can't drift.
+   Spawn one reviewer with the Agent tool: `subagent_type: "general-purpose"`, `effort: "high"`, and no `model` (so it runs on the current model). Keep its context minimal so it judges the code, not the story: give it only the repo path and the SHA range. Don't paste the diff, the commit message, a summary, the reason for the change, this conversation, or what you think is risky. Use this prompt, filling in the two values:
+   > Review the changes in `git diff <from>..<to>` (use `...` for a PR range) in the git repo at `<path>`. Read-only: don't edit files, run anything that changes state, commit, or push. Read surrounding code as needed. Look for correctness bugs, security problems, data loss, broken edge cases, and changes that break callers or tests. Skip style and taste. For each finding give file:line, what goes wrong, and the concrete input or state that triggers it. Say "no findings" if there are none.
+   Then check each finding against the code yourself; drop the ones that don't hold up.
+   - Confirmed bug or security problem: stop before pushing, and report it with file:line. Say that the commit exists locally and hasn't been pushed.
+   - Plausible but unconfirmed, or minor: list them in the final reply, one line each; don't block.
+   - Reviewer failed or returned nothing usable: stop and tell me rather than ship unreviewed.
 4. Push with `git push` (use `git push -u <remote> <branch>` if the branch has no upstream yet). Never force-push.
    - If it's rejected because the remote has new commits: `git fetch`, list them (`git log --oneline HEAD..@{u}`), then `git pull --rebase`. On a conflict, run `git rebase --abort` and stop, naming the conflicting files. If the rebase is clean, rerun the repo's typecheck/tests (if any) and stop if they fail; otherwise push again and mention which remote commits you rebased onto.
    - Any other push failure: stop, don't deploy.
@@ -32,4 +42,4 @@ Commit, fast-review, push, and deploy the current repo. Invoking this command is
    - Only deploy from the default branch (main/master). On another branch without `--merge`, skip, say so, and mention that `/ship --merge` would merge and deploy it.
    - If the deploy fails or is blocked, report the error and stop; don't retry with different flags.
    - Afterwards, check it's live if there's a cheap way (e.g. fetch the site and confirm the new build is served).
-6. Reply in 2-5 lines: commit hash + message, review result, push result, PR + merge result (if step 4b ran), deploy result (or why it was skipped).
+6. Reply in 2-5 lines: commit hash + message, review result (range reviewed, findings kept and dropped), push result, PR + merge result (if step 4b ran), deploy result (or why it was skipped).
