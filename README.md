@@ -35,6 +35,7 @@ claude plugin update <skill-name>@local-skills
 | [extract&#8209;dna](design/extract-dna/SKILL.md) | `/extract-dna` | Measures a design system into `dna.json` + `dna.md`, proven by rebuilding and diffing the reference. |
 | [hairline&#8209;ui](design/hairline-ui/SKILL.md) | `/hairline-ui` | The shortener admin's look plus its motion: dark mode, sliding thumbs, grid-rows reveals, in-place confirms, row enter/exit, toast queue. Copy-ready CSS + JS. |
 | [interaction&#8209;intent](design/interaction-intent/SKILL.md) | `/interaction-intent` | What an ambiguous click, tap or drag meant, and how actions commit and undo. Confirmations only when irreversible. |
+| [micro&#8209;interactions](design/micro-interactions/SKILL.md) | auto | Defaults for control placement, feedback timing, validation, undo vs. confirm, optimistic updates, motion and accessible states. |
 | [mobile&#8209;screen&#8209;design](design/mobile-screen-design/SKILL.md) | `/mobile-screen-design` | Two-pass review or build of a mobile screen (defects, then flow), rules graded by evidence. |
 | [ui&#8209;style](design/ui-style/SKILL.md) | `/ui-style` | My preferred UI look: flat, neutral grays, hairline borders, tints instead of shadows. |
 | [tufte&#8209;clarity](design/tufte-clarity/SKILL.md) | auto | Tufte's principles for UI, web pages and slides: less chrome, more signal. |
