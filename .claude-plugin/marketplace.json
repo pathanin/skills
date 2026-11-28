@@ -111,6 +111,14 @@
       "source": "./internal-tools/fresh-start"
     },
     {
+      "name": "gemini-frontend-design",
+      "description": "Design and build polished websites and web apps tailored to the brief: layout, color, typography, imagery and motion. Vendored from google-gemini/demolab (Apache-2.0).",
+      "author": {
+        "name": "oat"
+      },
+      "source": "./design/gemini-frontend-design"
+    },
+    {
       "name": "hairline-ui",
       "description": "Manual-only, invoked with /hairline-ui. Applies the shortener admin's UI style and motion to another app: flat neutral grays, hairline borders, tints instead of shadows, light and dark mode, plus its animation system (sliding segmented thumb, grid-rows disclosure, in-place copy confirmations, row enter/exit and FLIP, toast queue, dialog and view transitions, reduced-motion fallbacks). Copy-ready tokens, component CSS and JS helpers.",
       "author": {

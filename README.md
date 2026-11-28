@@ -33,6 +33,7 @@ claude plugin update <skill-name>@local-skills
 | [dashboard&#8209;design](design/dashboard-design/SKILL.md) | auto | Dashboard and data-table principles: data-driven form, progressive disclosure, invisible UI. |
 | [design&#8209;loop](design/design-loop/SKILL.md) | `/design-loop` | Breaks a real-world reference into checkable mechanisms, then loops builder vs. three critics per piece. |
 | [extract&#8209;dna](design/extract-dna/SKILL.md) | `/extract-dna` | Measures a design system into `dna.json` + `dna.md`, proven by rebuilding and diffing the reference. |
+| [gemini&#8209;frontend&#8209;design](design/gemini-frontend-design/SKILL.md) | auto | Websites and web apps with a committed visual direction, tight type scale and no decorative clutter, checked by screenshot. Vendored from [google-gemini/demolab](https://github.com/google-gemini/demolab/tree/main/skills/gemini-frontend-design) (Apache-2.0). |
 | [hairline&#8209;ui](design/hairline-ui/SKILL.md) | `/hairline-ui` | The shortener admin's look plus its motion: dark mode, sliding thumbs, grid-rows reveals, in-place confirms, row enter/exit, toast queue. Copy-ready CSS + JS. |
 | [interaction&#8209;intent](design/interaction-intent/SKILL.md) | `/interaction-intent` | What an ambiguous click, tap or drag meant, and how actions commit and undo. Confirmations only when irreversible. |
 | [micro&#8209;interactions](design/micro-interactions/SKILL.md) | auto | Defaults for control placement, feedback timing, validation, undo vs. confirm, optimistic updates, motion and accessible states. |
