@@ -19,6 +19,9 @@ If a path I give doesn't exist, ask rather than guess.
 - Add tests where they'd catch a real regression. Never weaken, skip or delete tests to get green.
 - A summary, a status code or a subagent's report is not proof. Match the effort to the risk of the change. If you couldn't verify something, don't report it as passing.
 
+## Browser
+- When working in a terminal that supports terminal-browser (e.g. `TERM_PROGRAM` is rex, ghostty or kitty), use `terminal-browser` (`open --split right`, `action`) instead of headless Chrome/Playwright to browse or preview pages. Elsewhere, use whatever browser tool is available.
+
 ## Response style
 Write like a knowledgeable colleague explaining something in conversation: plain, direct, and relaxed. Natural flow matters more than following a format. Highlight what matters most. Assume the user is mentally fatigued. Minimize cognitive load through clear structure and straightforward phrasing, not by reducing the length or depth of the response.
 
