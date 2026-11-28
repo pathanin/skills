@@ -1,6 +1,6 @@
 ---
-name: ship
-description: Manual-only, invoked with /ship. Commits current changes, has a fresh high-effort reviewer check the commit (or the PR diff with --merge), pushes, then deploys if the repo has a deploy step. With --merge on a feature branch, also opens and merges a PR into the default branch so it deploys.
+name: ship-review
+description: Manual-only, invoked with /ship-review. Commits current changes, has a fresh high-effort reviewer check the commit (or the PR diff with --merge), pushes, then deploys if the repo has a deploy step. With --merge on a feature branch, also opens and merges a PR into the default branch so it deploys.
 argument-hint: "[--merge] [optional commit message hint]"
 disable-model-invocation: true
 ---
@@ -39,7 +39,7 @@ Commit, review, push, and deploy the current repo. Invoking this command is my a
    - Detect it in this order: a deploy command named in the repo's CLAUDE.md; a `deploy` script in `package.json` (`npm run deploy`, or the repo's package manager); a `wrangler.jsonc`/`wrangler.json`/`wrangler.toml` with no deploy script (`npx wrangler deploy`). No deploy step: skip and say so.
    - Deploys that happen on push via CI (e.g. a workflow that deploys on push to the default branch): don't deploy locally. If a run started for the commit you just pushed or merged, wait for it (`gh run list --branch <default> --limit 1`, then `gh run watch <id> --exit-status`) and report its result; on failure, show the failing step and stop.
    - If CLAUDE.md lists tests/checks to run before deploying, run them first; any failure stops the deploy.
-   - Only deploy from the default branch (main/master). On another branch without `--merge`, skip, say so, and mention that `/ship --merge` would merge and deploy it.
+   - Only deploy from the default branch (main/master). On another branch without `--merge`, skip, say so, and mention that `/ship-review --merge` would merge and deploy it.
    - If the deploy fails or is blocked, report the error and stop; don't retry with different flags.
    - Afterwards, check it's live if there's a cheap way (e.g. fetch the site and confirm the new build is served).
 6. Reply in 2-5 lines: commit hash + message, review result (range reviewed, findings kept and dropped), push result, PR + merge result (if step 4b ran), deploy result (or why it was skipped).

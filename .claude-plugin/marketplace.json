@@ -223,12 +223,12 @@
       "source": "./mods/reply-quote"
     },
     {
-      "name": "ship",
+      "name": "ship-review",
       "description": "Manual-only, invoked with /ship. Commits current changes, has a fresh high-effort reviewer check the commit (or the PR diff with --merge), pushes, then deploys if the repo has a deploy step. With --merge on a feature branch, also opens and merges a PR into the default branch so it deploys.",
       "author": {
         "name": "oat"
       },
-      "source": "./internal-tools/ship"
+      "source": "./internal-tools/ship-review"
     },
     {
       "name": "state-audit",
