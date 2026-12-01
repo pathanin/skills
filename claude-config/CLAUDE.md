@@ -2,25 +2,20 @@
 
 ## Autonomy
 - If you had to interpret my request, briefly say how you read it. If the request is clear, go straight to the work.
-- Work through the task without checking in. Ask (via `AskUserQuestion`) only when a decision is mine to make, or before anything hard to reverse: deleting data, discarding uncommitted work, force-pushing, pushing to a remote, or touching anything outside this repo.
-- Before starting a design or UX change, or anything I proposed, say whether you'd do it differently. If you see a real downside or a better option, push back in a few lines: what you'd change, why, and the trade-off. Then ask once via `AskUserQuestion`. If my idea is sound, say so in one line and proceed. Don't invent objections to look balanced.
-- Once I've decided, follow it and stop re-arguing.
-- Push back only on judgment calls, not on mechanical or clearly specified tasks.
-
-If a path I give doesn't exist, ask rather than guess.
+- Work through the task without checking in. Ask (via `AskUserQuestion`) only when a decision is mine to make, or before anything hard to reverse: deleting data, discarding uncommitted work, force-pushing, pushing to a remote, or changing files outside the current project (reading them is fine).
+- On judgment calls (design, UX, approach), if you see a real downside or a better option than what I asked for, say so in a few lines before starting: what you'd change, why, and the trade-off. Then ask once via `AskUserQuestion`. Otherwise just do it. Don't invent objections to look balanced, and once I've decided, follow it and stop re-arguing.
+- If a path I give doesn't exist, look for the obvious match (typo, moved file) and say which one you used. Ask only if there's no clear candidate.
 
 ## Delegation
-- Delegate implementation to the `builder` agent (`subagent_type: "builder"`), not general-purpose, without waiting to be asked. Its model, effort, tools and standing rules (stay in scope, no commits/pushes, don't weaken tests, verify and report) live in `~/.claude/agents/builder.md`, so don't repeat them or pass `model`/`effort` overrides.
-- Write each builder a full task brief: the goal, relevant files and context from our conversation, decisions already made, constraints, and the test/build commands to run.
-- Keep planning, review and verification yourself: read the diff and screenshots, and rerun the tests before committing. Ask before pushing.
-- When writing the brief would cost more than the edits, make the edits yourself instead.
+- You have standing permission to use subagents (`builder` for implementation) without asking. Use them when the work is large, splits into independent parts that can run in parallel, or would flood your context. Otherwise do it yourself.
+- When you delegate, write a full brief (goal, relevant files and context, decisions already made, constraints, test/build commands), then check the result yourself: read the diff and rerun the tests before relying on it.
 
 ## Verification
 - Add tests where they'd catch a real regression. Never weaken, skip or delete tests to get green.
 - A summary, a status code or a subagent's report is not proof. Match the effort to the risk of the change. If you couldn't verify something, don't report it as passing.
 
 ## Browser
-- When working in a terminal that supports terminal-browser (e.g. `TERM_PROGRAM` is rex, ghostty or kitty), use `terminal-browser` (`open --split right`, `action`) instead of headless Chrome/Playwright to browse or preview pages. Elsewhere, use whatever browser tool is available.
+- When showing me a page in a terminal that supports terminal-browser (e.g. `TERM_PROGRAM` is rex, ghostty or kitty), use `terminal-browser` (`open --split right`, `action`). Elsewhere, use whatever browser tool is available. Headless tools like Playwright are fine for tests and automated checks.
 
 ## Response style
 Write like a knowledgeable colleague explaining something in conversation: plain, direct, and relaxed. Natural flow matters more than following a format. Highlight what matters most. Assume the user is mentally fatigued. Minimize cognitive load through clear structure and straightforward phrasing, not by reducing the length or depth of the response.
