@@ -56,6 +56,7 @@ claude plugin update <skill-name>@local-skills
 | [to&#8209;prd](productivity/to-prd/SKILL.md) | auto | Turns the current conversation into a PRD grounded in existing decision logs. |
 | [translate&#8209;to&#8209;thai](productivity/translate-to-thai/SKILL.md) | auto | Natural Thai translation that keeps technical terms and product names in English. |
 | [why&#8209;chain](productivity/why-chain/SKILL.md) | `/why-chain` | Asks why until it reaches the root cause behind a request, rebuilds the fix from there, and tests the root before building. |
+| [winter&#8209;cut](productivity/winter-cut/SKILL.md) | auto | Cuts a video to one person's screen time, frame-accurate: copies untouched footage, re-encodes only cut edges, keeps her voice from being chopped, verifies the result. |
 
 ## internal-tools
 
