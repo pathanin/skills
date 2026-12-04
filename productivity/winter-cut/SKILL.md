@@ -1,6 +1,6 @@
 ---
 name: winter-cut
-description: Trims a video down to only the screen time of one person (default Winter from aespa) — keeps every shot she's in, drops everyone else — frame-accurately, stream-copying wherever possible and re-encoding only the few frames at cut edges. Use when the user gives a video (often Instagram/magazine reels like ellekorea_*.mp4 or marieclairekorea_*.mp4) and asks to cut it to just Winter / just her / remove the other people / keep only her parts. Works for any person the user names.
+description: Trims a video down to only the screen time of one person (default Winter from aespa) — keeps every shot she's in, drops everyone else — frame-accurately, stream-copying wherever possible and re-encoding only the few frames at cut edges. Use when the user gives a video (often Instagram/magazine reels like ellekorea_*.mp4 or marieclairekorea_*.mp4) and asks to cut it to just Winter / just her / remove the other people / keep only her parts. Works for any person the user names. Can also open a bundled visual editor (pre-filled with Claude's marks) when the user wants to check or adjust the cut by eye.
 ---
 
 # Cut a video to one person's screen time
@@ -11,8 +11,18 @@ Default subject: **Winter (aespa)** unless the user names someone else. The user
 2. **Never show anyone else** (another member, a man, other guests).
 3. **Re-encode as little as possible.** Copy untouched footage; re-encoding a few frames at the edges is fine.
 
-Script: `${CLAUDE_SKILL_DIR}/scripts/vcut.py` (Python 3 + PIL + ffmpeg). Always run with `python3 -I`. If `${CLAUDE_SKILL_DIR}` isn't expanded, use the absolute path of the folder this SKILL.md is in.
+Scripts in `${CLAUDE_SKILL_DIR}/scripts/` (Python 3 + PIL + ffmpeg). Always run with `python3 -I`. If `${CLAUDE_SKILL_DIR}` isn't expanded, use the absolute path of the folder this SKILL.md is in.
+- `vcut.py`: probe / frames / cut / audio (the engine)
+- `editor.py`: the winter-cut web editor, a local server on 127.0.0.1
+- `seed_project.py`: saves marks into the editor so they show up when the video is opened there
+
 Work dir: a fresh folder in the scratchpad. Frame numbers are 0-based, presentation order.
+
+## Mode
+Pick from what the user said; default **auto**.
+- **auto**: steps 1–7 below. Claude finds her, cuts, verifies, and also saves the marks to the editor (step 7) so the user can review them there later.
+- **ui** (they say "ui", "editor", "let me check", "I'll adjust it", etc.): do steps 1–4 to find the segments, but don't cut. Save them with `seed_project.py` (no `--exported`), then open the editor (see "Opening the editor"). The user checks the edges, adjusts, and exports from there; the editor runs the same cut and verification. Report the segments you marked and anything you were unsure about, so they know where to look.
+- **ui, no marks** ("just open the editor"): open the editor on the video or folder without analysing anything.
 
 ## Steps
 
@@ -47,9 +57,9 @@ The `cut` command handles this automatically. When her speech runs past her last
 ```bash
 python3 -I "${CLAUDE_SKILL_DIR}/scripts/vcut.py" cut "IN.mp4" "OUT.mp4" "0-246,968-1052"
 ```
-Output name: `<original-prefix>_winter_only.mp4` next to the original, e.g. `marieclairekorea_winter_only.mp4`. If that name exists, add `_2`, and so on. Never overwrite the original. Pass `--force` only when the user asked you to replace that output.
+Output name: `<prefix>_winter_only.mp4` next to the original, where `<prefix>` is the leading letters of the file name (e.g. `marieclairekorea_1796…mp4` → `marieclairekorea_winter_only.mp4`). If that name exists, use `<prefix>_winter_only_2.mp4`, then `_3`, and so on (the same names the editor picks). Never overwrite the original. Pass `--force` only when the user asked you to replace that output.
 
-What it does: re-encodes only what can't be copied. At a segment's start, the frames before its first keyframe are re-encoded, because they depend on a keyframe that's cut away. From that keyframe on, everything is stream-copied bit-exact up to the last frame that decodes cleanly without later frames, which is usually her last frame or 1–3 frames before it. Only those few frames get re-encoded (x264, CRF 12, separate SPS/PPS ids so both coexist). Every piece gets the same decode delay so joins have clean timestamps. It also adds any held frames and re-encodes the audio once as AAC with exact trims so sync can't drift across joins. Copied pieces are hash-checked against the source and re-encoded if they don't match.
+What it does: re-encodes only what can't be copied. At a segment's start, the frames before its first keyframe are re-encoded, because they depend on a keyframe that's cut away. From that keyframe on, everything is stream-copied bit-exact up to the last frame that decodes cleanly without later frames, which is usually her last frame or 1–3 frames before it. Only those few frames get re-encoded (x264, CRF 12, separate SPS/PPS ids so both coexist). Every piece gets the same decode delay so joins have clean timestamps. It also adds any held frames and re-encodes the audio once as AAC with exact trims so sync can't drift across joins. Copied pieces are hash-checked against the source and re-encoded if they don't match. Segments that touch (`0-100,101-200`) are joined into one run before planning, so splitting a run costs nothing.
 
 ### 6. Verify (all of these, every time)
 - The JSON report must say `"ok": true`. That means frame count matches, no decode errors in software or VideoToolbox, per-frame SSIM vs source > 0.97 (normally > 0.99), and A/V durations within 60 ms. If not ok, fix it; don't deliver.
@@ -61,10 +71,23 @@ What it does: re-encodes only what can't be copied. At a segment's start, the fr
   ```
   `join_frames_in_output` in the report gives each `j`. Read the image: every frame must be her.
 
-### 7. Report
+### 7. Save the marks to the editor
+```bash
+python3 -I "${CLAUDE_SKILL_DIR}/scripts/seed_project.py" "IN.mp4" "0-246,968-1052@0/0.13" --exported "OUT.mp4"
+```
+Same segment string you passed to `cut`. This lets the user open the video in the editor later, see your marks, and see it as ✓ exported in the folder menu. If it prints `"ok": false` because the video already has different marks (the user marked it in the editor before), leave theirs alone and mention it. Only pass `--force` if the user asked to replace them.
+
+### 8. Report
 Keep it short: output path, which parts of the original were kept (times), any held frames for speech and why, how many frames were re-encoded vs copied, and what was verified. Mention anything you weren't sure about, such as a crossfade or a shot where someone else is in frame with her.
+
+## Opening the editor
+```bash
+python3 -I "${CLAUDE_SKILL_DIR}/scripts/editor.py" "IN.mp4" --no-browser    # or a folder: opens its first unexported video
+```
+It's a server that keeps running, so start it in the background (not with `&`/`nohup` if your shell tool has its own background mode) and read the `winter-cut running at http://127.0.0.1:<port>/` line from its output. Open that URL in the browser the user prefers (their instructions may name one, e.g. terminal-browser in supported terminals; otherwise `open <url>`). Tell the user the main keys: `I`/`O` start/end a section, `[`/`]` set the edge on this frame, `P` previews the cut, `⌘↩` exports, `?` lists everything. Leave the server running; they quit it when done.
 
 ## Notes
 - Non-H.264 sources (e.g. HEVC) get fully re-encoded with x264 CRF 12. Say so.
 - The script assumes a single video stream. For VFR sources the frame index still works, because it uses real packet timestamps.
 - If `avconvert` is missing (non-macOS), skip that check and say so.
+- `scripts/winter_cut/` is a copy of the winter-cut app (`~/Documents/code/winter-cut`), which is the source of truth. Don't edit the copy; change the app and run `./sync-from-app.sh` in this skill's folder. `SYNCED_FROM` records the commit.
