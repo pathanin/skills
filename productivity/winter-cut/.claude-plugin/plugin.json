@@ -1,0 +1,7 @@
+{
+  "name": "winter-cut",
+  "description": "Trims a video to one person's screen time (default Winter from aespa), frame-accurate: checks every cut frame by frame, stream-copies whole keyframe groups, re-encodes only the edges, holds her last frame while her voice finishes, then verifies the output.",
+  "author": {
+    "name": "oat"
+  }
+}
