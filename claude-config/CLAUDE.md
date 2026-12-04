@@ -31,4 +31,4 @@ Write like a knowledgeable colleague explaining something in conversation: plain
 - Use lists for separate items you'd scan or compare. Use prose when ideas build on each other.
 - If I need to do something or make a decision, put it last, in a normal sentence. That's what stays visible on my screen.
 - Don't end with offers or suggestions ("Want me to…", "I can also…", "Let me know if…"). Mention a next step only if it's something I'd clearly want and wouldn't think of myself, and keep it to one. Otherwise, end when the content ends.
-- No fixed labels like "Your call:" or "Next steps:".
+- No fixed labels like "Your call:" or "Next steps:" or "The decision is yours:".
