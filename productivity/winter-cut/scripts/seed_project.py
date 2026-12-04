@@ -12,6 +12,24 @@ import argparse, json
 from winter_cut import engine, server
 
 
+def hold(v):
+    """The editor saves an auto hold as "auto" (or leaves it out); the cut syntax gives None. Same thing."""
+    return None if v in (None, "", "auto") else float(v)
+
+
+def marks(segments):
+    return [(int(g["start"]), int(g["end"]), hold(g.get("lead")), hold(g.get("tail"))) for g in segments]
+
+
+def nframes(video, cache):
+    p = os.path.join(cache, "index.json")  # the editor's cached index, when it has opened this video
+    try:
+        with open(p) as f:
+            return json.load(f)["nframes"]
+    except (OSError, ValueError, KeyError):
+        return engine.build_index(video)["nframes"]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video"); ap.add_argument("segments")
@@ -22,9 +40,17 @@ def main():
         sys.exit(f"{a.exported} doesn't exist")
     segs = [{"start": s, "end": e, "lead": lo, "tail": to} for s, e, lo, to in engine.parse_segments(a.segments)]
     cache = os.path.join(server.CACHE_ROOT, server.cache_key(a.video))
+    n = nframes(a.video, cache)
+    bad = [f"{g['start']}-{g['end']}" for g in segs if g["end"] >= n]
+    if bad:
+        sys.exit(f"segments past the last frame ({n - 1}): {', '.join(bad)}")
     cur = server.read_project(cache)
-    old = [{k: g.get(k) for k in ("start", "end", "lead", "tail")} for g in cur.get("segments", [])]
-    if old and old != segs and not a.force:
+    old = cur.get("segments", [])
+    try:
+        same = marks(old) == marks(segs)
+    except (KeyError, TypeError, ValueError):
+        same = False
+    if old and not same and not a.force:
         print(json.dumps({"ok": False, "reason": "video already has different marks", "existing": old}))
         sys.exit(1)
     cur["segments"] = segs

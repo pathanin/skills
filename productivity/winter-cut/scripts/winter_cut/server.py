@@ -332,21 +332,39 @@ class Export:
                 "elapsed": round((self.finished or time.time()) - self.started, 1)}
 
 
-STATE = {"session": None, "export": Export(), "lock": threading.Lock()}
+STATE = {"session": None, "export": Export(), "lock": threading.Lock(), "export_lock": threading.Lock()}
+
+
+def parse_export_segments(body):
+    """The request's segments as engine tuples. Raises ValueError on anything malformed."""
+    segs = []
+    try:
+        for g in body.get("segments", []):
+            lead = g.get("lead"); tail = g.get("tail")
+            segs.append((int(g["start"]), int(g["end"]),
+                         None if lead in (None, "", "auto") else float(lead),
+                         None if tail in (None, "", "auto") else float(tail)))
+    except (KeyError, TypeError, ValueError, AttributeError) as e:
+        raise ValueError(f"bad segment: {e!r}") from None
+    return segs
 
 
 def start_export(sess, body):
-    ex = Export()
-    STATE["export"] = ex
-    ex.state = "running"
+    """Start an export in the background. Returns False if one is already running.
+
+    Everything that can reject the request runs before the job is published, so a bad request
+    never leaves a job stuck in "running"; the check and the publish share a lock so two quick
+    requests can't both start one."""
+    segs = parse_export_segments(body)
     out = os.path.abspath(os.path.expanduser(body.get("output") or default_output(sess.path)))
+    crf = int(body.get("crf", 12))
+    ex = Export()
     ex.output = out
-    segs = []
-    for g in body.get("segments", []):
-        lead = g.get("lead"); tail = g.get("tail")
-        segs.append((int(g["start"]), int(g["end"]),
-                     None if lead in (None, "", "auto") else float(lead),
-                     None if tail in (None, "", "auto") else float(tail)))
+    with STATE["export_lock"]:
+        if STATE["export"].state == "running":
+            return False
+        ex.state = "running"
+        STATE["export"] = ex
 
     def progress(msg, frac, live=False):
         if not live:
@@ -360,7 +378,7 @@ def start_export(sess, body):
             if sess.idx["audio"] and not sess._rms_ready.is_set():
                 progress("waiting for the audio analysis", 0.0)
                 sess._rms_ready.wait(timeout=5.0)
-            ex.report = engine.cut(sess.path, out, segs, crf=int(body.get("crf", 12)),
+            ex.report = engine.cut(sess.path, out, segs, crf=crf,
                                    hold=bool(body.get("hold", True)), force=bool(body.get("overwrite")),
                                    progress=progress, idx=sess.idx, rms=sess.rms)
             final = "done" if ex.report.get("ok") else "failed"
@@ -376,6 +394,7 @@ def start_export(sess, body):
         ex.log.append(f"export took {ex.finished - ex.started:.1f}s")
         ex.state = final  # last: the page stops polling once this changes
     threading.Thread(target=work, daemon=True).start()
+    return True
 
 
 def recent_videos():
@@ -455,6 +474,23 @@ class Handler(BaseHTTPRequestHandler):
                     return
                 left -= len(chunk)
 
+    def _allowed(self):
+        """Only this page may talk to the server. The Host check stops DNS rebinding (a site whose name
+        resolves to 127.0.0.1 reading our responses); the Origin check stops other sites from sending
+        requests that act (export, load) even though they can't read the reply. Clients that send no
+        Origin (curl, scripts) aren't browsers acting for a web page, so they're let through."""
+        port = self.server.server_address[1]
+        ok = {f"127.0.0.1:{port}", f"localhost:{port}", f"[::1]:{port}"}
+        if (self.headers.get("Host") or "") not in ok:
+            return False
+        origin = self.headers.get("Origin")
+        return origin is None or origin in {f"http://{h}" for h in ok}
+
+    def _forbid(self):
+        self.send_response(403)
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
     def _body(self):
         n = int(self.headers.get("Content-Length") or 0)
         return json.loads(self.rfile.read(n) or b"{}")
@@ -494,10 +530,13 @@ class Handler(BaseHTTPRequestHandler):
             return send(os.path.join(sess.cache, "audio.m4a"), "audio/mp4")
         if p == "/output":
             ex = STATE["export"]
-            return send(ex.output if ex.state in ("done", "failed") else None, "video/mp4")
+            # only a file this export wrote: an export refused before writing (e.g. "exists") has no report
+            return send(ex.output if ex.state in ("done", "failed") and ex.report else None, "video/mp4")
         return False
 
     def do_HEAD(self):
+        if not self._allowed():
+            return self._forbid()
         p = urlparse(self.path).path
         try:
             if self._serve_media(p, head_only=True):
@@ -509,6 +548,8 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
 
     def do_GET(self):
+        if not self._allowed():
+            return self._forbid()
         u = urlparse(self.path)
         p, q = u.path, parse_qs(u.query)
         sess = STATE["session"]
@@ -540,6 +581,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._err(str(e), 500)
 
     def do_POST(self):
+        if not self._allowed():
+            return self._forbid()
         p = urlparse(self.path).path
         try:
             body = self._body()
@@ -560,9 +603,8 @@ class Handler(BaseHTTPRequestHandler):
                 sess.save_project({"segments": body.get("segments", [])})
                 return self._json({"ok": True})
             if p == "/api/export":
-                if STATE["export"].state == "running":
+                if not start_export(sess, body):
                     return self._err("an export is already running")
-                start_export(sess, body)
                 return self._json({"ok": True})
             if p == "/api/detect_speech":
                 # suggested lead/tail holds (seconds) for each segment, same rule the export uses
@@ -583,7 +625,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._err("not found", 404)
         except engine.VcutError as e:
             return self._err(str(e), 400)
-        except (KeyError, ValueError, json.JSONDecodeError) as e:
+        except (KeyError, TypeError, ValueError, AttributeError, json.JSONDecodeError) as e:
             return self._err(f"bad request: {e}", 400)
 
 
