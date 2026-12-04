@@ -1,6 +1,6 @@
 ---
 name: ship-review
-description: Manual-only, invoked with /ship-review. Commits current changes, has a fresh high-effort reviewer check them, pushes, then deploys if the repo has a deploy step. On a feature branch with a GitHub remote, it also opens (or reuses) a PR and merges it into the default branch so it deploys.
+description: Manual-only, invoked with /ship-review. Commits current changes, has a fresh reviewer check them (fixing confirmed bugs and re-reviewing until clean), pushes, then deploys if the repo has a deploy step. On a feature branch with a GitHub remote, it also opens (or reuses) a PR and merges it into the default branch so it deploys.
 argument-hint: "[optional commit message hint]"
 disable-model-invocation: true
 ---
@@ -23,12 +23,17 @@ Decide once, up front, whether this run merges. It merges when all of these hold
    - PR convention (a merge run, or the branch already has an open PR per `gh pr view`): review the whole PR diff, `<base>...HEAD`, where `<base>` is `<remote>/<default branch>` after a `git fetch`.
    - Direct-push convention (everything else): review the unpushed commits, `@{u}..HEAD`; with no upstream yet, `<remote>/<default branch>..HEAD`.
    - Resolve both ends to full SHAs (`git rev-parse`) so the range can't drift.
-   Spawn one reviewer with the Agent tool: `subagent_type: "general-purpose"`, `effort: "high"`, and no `model` (so it runs on the current model). Keep its context minimal so it judges the code, not the story: give it only the repo path and the SHA range. Don't paste the diff, the commit message, a summary, the reason for the change, this conversation, or what you think is risky. Use this prompt, filling in the two values:
+   Spawn one reviewer with the Agent tool: `subagent_type: "general-purpose"`, with no `model` or `effort` (so it inherits the current session's). Keep its context minimal so it judges the code, not the story: give it only the repo path and the SHA range. Don't paste the diff, the commit message, a summary, the reason for the change, this conversation, or what you think is risky. Use this prompt, filling in the two values:
    > Review the changes in `git diff <from>..<to>` (use `...` for a PR range) in the git repo at `<path>`. Read-only: don't edit files, run anything that changes state, commit, or push. Read surrounding code as needed. Look for correctness bugs, security problems, data loss, broken edge cases, and changes that break callers or tests. Skip style and taste. For each finding give file:line, what goes wrong, and the concrete input or state that triggers it. Say "no findings" if there are none.
    Then check each finding against the code yourself; drop the ones that don't hold up.
-   - Confirmed bug or security problem: stop before pushing, and report it with file:line. Say that the commit exists locally and hasn't been pushed.
-   - Plausible but unconfirmed, or minor: list them in the final reply, one line each; don't block.
    - Reviewer failed or returned nothing usable: stop and tell me rather than ship unreviewed.
+   - Plausible but unconfirmed, or minor: list them in the final reply, one line each; don't block.
+   - Confirmed bug or security problem: fix it yourself and re-review (step 3c). Don't stop to report it.
+3c. Fix loop, for confirmed findings. Nothing has been pushed yet, so this all stays local.
+   - Sort each confirmed finding. Fix it without asking when the right fix is clear from the code and keeps the behavior the change was meant to have: a crash, a wrong condition, a missed edge case, an injection hole, a broken caller. Ask me first, in one `AskUserQuestion` covering all of them, when the fix would change what the feature does as a user sees it, or depends on a requirement I haven't stated: picking between behaviors, dropping or narrowing something I asked for, changing an API or data format others depend on, or a security fix that changes the UX. Then fix per my answers. If I choose to ship a finding as-is, it's no longer blocking; mention it in the final reply.
+   - Fix in the working tree, run the repo's typecheck/tests if it has any, and commit the fixes as a new commit (same message style, e.g. "Fix review findings: <short list>"). Step 2's secret skim and step 3's hook rules apply. If tests fail and you can't get them green without weakening them, stop and tell me.
+   - Re-review with a fresh reviewer, same prompt and same minimal context, over the full range again: the same `<from>`, with `<to>` set to the new HEAD SHA. Don't tell it what was found or fixed. Check its findings the same way; a finding you already dropped or I already accepted stays settled.
+   - Loop until a round has no confirmed findings, then continue to step 4. Cap it at 3 fix rounds: if confirmed findings remain after the third, stop and report them with file:line, saying the commits exist locally and haven't been pushed. Also stop if a round re-raises the same finding you just fixed, since that means the fix isn't working.
 4. Push with `git push` (use `git push -u <remote> <branch>` if the branch has no upstream yet). Never force-push.
    - If it's rejected because the remote has new commits: `git fetch`, list them (`git log --oneline HEAD..@{u}`), then `git pull --rebase`. On a conflict, run `git rebase --abort` and stop, naming the conflicting files. If the rebase is clean, rerun the repo's typecheck/tests (if any) and stop if they fail; otherwise push again and mention which remote commits you rebased onto.
    - Any other push failure: stop, don't deploy.
@@ -44,4 +49,4 @@ Decide once, up front, whether this run merges. It merges when all of these hold
    - Only deploy from the default branch (main/master). If you're still on a feature branch (the merge was skipped), skip the deploy and say why the merge didn't happen.
    - If the deploy fails or is blocked, report the error and stop; don't retry with different flags.
    - Afterwards, check it's live if there's a cheap way (e.g. fetch the site and confirm the new build is served).
-6. Reply in 2-5 lines: commit hash + message, review result (range reviewed, findings kept and dropped), push result, PR + merge result (or why the merge was skipped, on a feature branch), deploy result (or why it was skipped).
+6. Reply in 2-5 lines: commit hash + message, review result (range reviewed, review rounds, what was fixed and what was dropped or accepted as-is), push result, PR + merge result (or why the merge was skipped, on a feature branch), deploy result (or why it was skipped).
