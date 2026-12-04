@@ -224,7 +224,7 @@
     },
     {
       "name": "ship-review",
-      "description": "Manual-only, invoked with /ship-review. Commits current changes, has a fresh high-effort reviewer check the commit (or the PR diff with --merge), pushes, then deploys if the repo has a deploy step. With --merge on a feature branch, also opens and merges a PR into the default branch so it deploys.",
+      "description": "Manual-only, invoked with /ship-review. Commits current changes, has a fresh high-effort reviewer check them, pushes, then deploys if the repo has a deploy step. On a feature branch with a GitHub remote, it also opens (or reuses) a PR and merges it into the default branch so it deploys.",
       "author": {
         "name": "oat"
       },
