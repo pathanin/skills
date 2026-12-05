@@ -280,6 +280,37 @@ The bottom two rows still have a floor: supporting text keeps at least 4.5:1 con
 
 ---
 
+## 14. Words on the Surface
+
+**Origin:** the eraser test applied to text. A string is ink: it costs attention, competes with the content, and can repeat something the design already says. Generated designs fail this more than any other test, because explaining feels helpful while writing it.
+
+**Should this string exist?** Walk it down these questions and stop at the first one that fires:
+1. **Would the user ever have wondered about this?** If not, the string plants a question instead of answering one. "Your preview is shown at actual size" makes people wonder whether it might not be.
+2. **Does another element already say it?** A field labeled "Retry limit" doesn't need "How many times we retry." A bare "30" does need "seconds."
+3. **Does it narrate, reassure, or justify?** "Here you can manage your notifications," "Don't worry, you can change this later," "We redesigned this page to make it easier." Cut.
+4. **Is it design rationale or a note to the person who asked for the design?** It goes in the reply, not on the artifact.
+
+If the string survives, rewrite it to its job and delete the rest. If nothing is left, delete the element, not just its words.
+
+**What survives:**
+- A consequence the user needs before acting: under a destructive button, "Unsynced changes are lost."
+- A scope fact they can't see: "Applies to keys issued after March." Or, under quiet hours: "Holds push and SMS; email still arrives."
+- A cost or side effect of turning something on: "Carrier rates may apply."
+- What an empty state means and the next step.
+- Units, scale, period, or format on a bare value.
+- On charts: the finding or subject (once), units, direct series labels, the boundary between observed and projected, and a caveat only if it changes how a number is read.
+
+**Before and after, a chart:**
+- Before: title "Monthly Revenue Overview," subtitle "This chart shows monthly revenue for 2024," y-axis "Revenue (USD)," legend "Revenue," annotation "Revenue grew steadily," footnote "Note: data may not be final. Source: internal."
+- After: title "Revenue rose 40% in 2024, in US$ millions," a direct label on the last point, footnote "Preliminary; finance close on Jan 15." The subtitle, legend, narrating annotation, and generic source line all repeated something or said nothing.
+
+**Before and after, a settings row:**
+- Before: heading "Notifications," intro "Manage how and when we contact you," toggle "Email alerts" with hint "Turn this on to receive alerts by email."
+- After: heading "Notifications," toggle "Email alerts." The intro restates the heading and the hint restates the toggle.
+- Over-cut, the opposite failure: a "Quiet hours" section with only start and end times, a heading "Quiet hours" over a toggle also labeled "Quiet hours," and nothing saying which notifications are held. Keep one name and add the scope line: "Holds push and SMS; email still arrives."
+
+---
+
 ## Quick Reference: The Clarity Test
 
 For any designed surface, ask:
@@ -296,3 +327,4 @@ For any designed surface, ask:
 10. **Mechanism:** Where causality matters, is the why visible? (Show it)
 11. **Adjacency:** Is anything the user must compare hidden behind tabs, steps, modals or separate slides? (Put it side by side)
 12. **Subtlety:** Is each piece of chrome at its smallest effective difference, and still above the contrast floor? (Tune it)
+13. **Words:** Does every visible string have one job that nothing else on the surface does? (Cut the rest)

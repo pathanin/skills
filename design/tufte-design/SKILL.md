@@ -28,7 +28,12 @@ This skill covers both surface design and data visualization. Route the work you
 ## Combine the workflows without diluting either
 
 - In mixed work, establish the reader's question and intended decision, then check that the data supports the main claim before polishing the surface. Use Part B on observed versus modeled values, scales, baselines, uncertainty, and comparability. Then use Part A to place and weight the evidence, context, controls, and action. Check the result once more at the intended viewing sizes.
-- **Evidence outranks minimalism.** Do not erase units, denominators, sample size, period, baseline, meaningful reference lines, sources, critical caveats, or uncertainty if they change interpretation. If a necessary annotation collides with a plot, move it next to the evidence, into a margin, or into the caption; don't silently discard it. Conversely, don't remove keyboard focus, accessible labels, status indicators, or functional boundaries merely because they look like chrome. Tufte's target is design minimization, not data minimization: to clarify, add detail; thin content is its own failure. Studies find that stripping non-data ink to the limit does not make charts read more accurately, and readers prefer moderately framed charts, so keep the scaffolding readers use to decode: axes and tick labels when values must be read, faint gridlines for lookup, a legend when direct labels won't fit. In explanatory or presentation pieces, an illustration placed beside the data is an acceptable trade for memorability; imagery behind the data is not.
+- **Evidence outranks minimalism.** Do not erase units, denominators, sample size, period, baseline, meaningful reference lines, sources, critical caveats, or uncertainty if they change interpretation. This list protects what is already needed; it is not a list of text to add by default (see "Words are ink too"). If a necessary annotation collides with a plot, move it next to the evidence, into a margin, or into the caption; don't silently discard it. Conversely, don't remove keyboard focus, accessible labels, status indicators, or functional boundaries merely because they look like chrome. Tufte's target is design minimization, not data minimization: to clarify, add detail; thin content is its own failure. Studies find that stripping non-data ink to the limit does not make charts read more accurately, and readers prefer moderately framed charts, so keep the scaffolding readers use to decode: axes and tick labels when values must be read, faint gridlines for lookup, a legend when direct labels won't fit. In explanatory or presentation pieces, an illustration placed beside the data is an acceptable trade for memorability; imagery behind the data is not.
+- **Words are ink too.** The eraser test applies to every string you put on a screen, chart or slide, and over-writing is the most common way a generated design fails it. Before adding a string, name its one job: identify the thing, give a unit or scale, state the finding, flag a caveat that changes the reading, or label an action. If another element already does that job (a heading, axis, legend, direct label, the value itself, a button), cut the string. Each fact appears once, in the place it's needed.
+  - **Explanations go in your reply, not on the artifact.** Why you chose a design, what a chart "shows," how to use the page, and notes like "data is illustrative" belong in your message to the user. Missing facts (a source, a date, a definition) are questions for the user, not "[add source]" placeholders printed on the figure.
+  - **No narration.** Cut text that describes the surface instead of being it: "This chart shows…", "Here you can manage…", "Below are your options", intro paragraphs above a form, subtitles that restate the title, captions that restate the axis.
+  - **Defaults to start from, and exceed only when every extra string passes the job test:** a chart gets one title line (the finding or the subject, not both), units on the axis or in the title, direct labels for series, at most three short annotations for what a reader would otherwise miss, and at most one note line for source or a method caveat. A UI control gets a label, plus one short line only when the user needs a fact they can neither see nor infer: a consequence (a charge, data loss) or a scope (which channels quiet hours silence, what a digest replaces). Cutting that line is as wrong as adding narration. A section that holds one control gets one name: a heading or the control's label, not both saying the same thing. A slide gets one claim sentence and its labeled evidence, not paragraphs.
+  - **Final pass:** list every visible string with its job. Delete any string with no job, and merge any two with the same job.
 - **Receding has a floor.** "Mute," "lighten," and "whisper" mean lower in the hierarchy, never below legibility. Text, including axis labels, captions and secondary copy, keeps at least 4.5:1 contrast against its background (3:1 at 24px, or 19px bold). Gridlines, borders, focus rings, and marks a reader needs to read or operate the content keep at least 3:1 (WCAG 2.2 SC 1.4.3 and 1.4.11). Don't carry meaning by hue alone. These floors come from accessibility standards, not Tufte, and they win when a fainter Tufte default would break them.
 - **Use one prioritized output.** For a critique, lead with what could cause a wrong inference or action. For each finding, name the affected element, the violated principle, and a concrete fix. Combine findings that describe the same underlying issue; don't force separate UI and chart reports or repeat shared checks. For a new design, use the matching workflow(s) to produce the requested artifact or design, not just a list of rules.
 - **Measure where the conclusion depends on a number.** Use the underlying data and source layout when available; otherwise inspect full-resolution images/crops where appropriate. Distinguish measured values, estimates, and facts that the supplied evidence cannot establish. Do not calculate an exact lie factor from an image when the represented and actual changes cannot both be established.
@@ -96,7 +101,7 @@ Tufte's principles are fundamentally about honest, efficient communication of co
 4. **Co-locate labels with content**
    - Form labels belong adjacent to inputs, not in floating legends or placeholder text.
    - Error messages at the point of error, not at the top of a form.
-   - Inline context beats tooltips; tooltips beat help panels; help panels beat FAQs.
+   - Inline context beats tooltips; tooltips beat help panels; help panels beat FAQs. But first ask whether the context needs to exist at all: a hint that restates its label, answers a question the user never had, or reassures about something that just works should be deleted, not moved closer.
 
 5. **Apply the squint test**
    - Squint at the screen. Primary content should remain prominent; chrome should fade; decoration should disappear.
@@ -116,7 +121,7 @@ Tufte's principles are fundamentally about honest, efficient communication of co
    - Never split a comparison across slides. Tufte's central objection to slides is that they stack evidence in time instead of placing it side by side in space. If the evidence won't fit at a readable size, move it into a handout or document rather than into more slides.
 
 2. **Sentences, not bullet fragments**
-   - Write claims as sentences with a subject and a verb ("Churn doubled after the price change because annual plans lapsed"), not fragments ("Churn ↑").
+   - Write claims as sentences with a subject and a verb ("Churn doubled after the price change because annual plans lapsed"), not fragments ("Churn ↑"). One sentence per claim is enough; the rest of the slide is evidence, not more prose.
    - Lists are fine for agendas, reminders and prompts. They fail at reasoning because they hide how items relate, what causes what, and who acts. Deep bullet hierarchies bury critical qualifiers: on the Columbia shuttle slide, the warning that conditions were far outside the test data sat several bullet levels below a reassuring title.
 
 3. **Pick the medium for the job**
@@ -250,12 +255,13 @@ For every text element, draw its mental bounding box. Does anything else — ano
 - [ ] Comparisons and CTAs placed adjacent to their motivating content
 - [ ] Nothing the user must compare is hidden behind tabs, steps, modals or separate slides
 - [ ] Muted text and chrome still meet the contrast floor (4.5:1 text, 3:1 needed graphics)
+- [ ] Every visible string has one job no other element does; no narration, no restated labels, no design rationale on screen
 
 ---
 
 ### References
 
-- `references/clarity-principles.md` — full generalized principle set with examples and anti-patterns for each: signal-to-chrome, representational honesty, parallel structure, visual hierarchy, multi-scale legibility, contextual co-location, decorative excess, content density, relationship-first framing, mechanism visibility, adjacency over stacking, smallest effective difference, and presentations.
+- `references/clarity-principles.md` — full generalized principle set with examples and anti-patterns for each: signal-to-chrome, representational honesty, parallel structure, visual hierarchy, multi-scale legibility, contextual co-location, decorative excess, content density, relationship-first framing, mechanism visibility, adjacency over stacking, smallest effective difference, presentations, and words on the surface (read it when writing or reviewing on-screen copy).
 - Part B below covers the data-visualization-specific application of these principles; its references are `references/tufte-principles.md` and `references/analytical-design.md`.
 - For qualitative diagrams (flowcharts, architecture sketches, causal models) and annotated screenshots or photos, read "Links and Causal Arrows" and "Mapped Pictures" in `references/analytical-design.md`.
 
@@ -295,6 +301,7 @@ Apply Edward Tufte's principles to design clear, honest, high-density data visua
    - For every element (label, tick, gridline, border, annotation): can it be erased without losing information that's not already conveyed elsewhere?
    - Watch for duplicate encodings: numeric labels next to a value already marked by a tick; legends duplicating direct labels; per-panel scale annotations duplicating a shared-scale caption.
    - If two elements compete for the same job, keep the visual one and drop the textual one (or vice versa) — not both.
+   - Erase words the same way: a subtitle that restates the title, a caption that restates the axis, an annotation that narrates what the line already shows ("steady growth"), a legend beside direct labels, a method note that belongs in your reply. Start from the text defaults in "Words are ink too."
 
 5. **Apply the collision test before shipping**
    - For every text element in the plot (axis labels, point annotations, epoch labels, baseline labels, explanatory notes): mentally draw its bounding box. Does anything else — another text element, a data line, dense markers — live in or cross that box?
@@ -344,7 +351,7 @@ When the chart comes as an image, read it at full resolution and, when code can 
 - [ ] No decoration that competes with or distorts the data
 - [ ] Muted marks, gridlines and labels still meet the contrast floor; no meaning carried by hue alone
 - [ ] Evidence is documented (source, date, definitions) and not cherry-picked
-- [ ] Clear labeling
+- [ ] Clear labeling, and no text beyond what labeling needs (title, units, direct labels, up to three annotations, one note line)
 - [ ] Answers "compared to what?"
 - [ ] Descriptive vs. inferential intent is explicit; if inferential, uncertainty and observed-vs-modeled are visually distinct
 - [ ] Shows causality or mechanism where relevant
