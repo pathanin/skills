@@ -263,6 +263,14 @@
       "source": "./design/tufte-clarity"
     },
     {
+      "name": "tufte-design",
+      "description": "Tufte's information design principles for UI, web pages, slides, charts and dashboards in one skill. Detects whether the work is a surface, a quantitative display, or both, and applies the matching workflow.",
+      "author": {
+        "name": "oat"
+      },
+      "source": "./design/tufte-design"
+    },
+    {
       "name": "tufte-viz",
       "description": "Ideate and critique data visualizations using Tufte's principles: data-ink ratio, chartjunk elimination, graphical integrity, and small multiples.",
       "author": {

@@ -40,6 +40,7 @@ claude plugin update <skill-name>@local-skills
 | [mobile&#8209;screen&#8209;design](design/mobile-screen-design/SKILL.md) | `/mobile-screen-design` | Two-pass review or build of a mobile screen (defects, then flow), rules graded by evidence. |
 | [ui&#8209;style](design/ui-style/SKILL.md) | `/ui-style` | My preferred UI look: flat, neutral grays, hairline borders, tints instead of shadows. |
 | [tufte&#8209;clarity](design/tufte-clarity/SKILL.md) | auto | Tufte's principles for UI, web pages and slides: less chrome, more signal. |
+| [tufte&#8209;design](design/tufte-design/SKILL.md) | auto | Both Tufte skills in one: works out whether the work is a surface, a chart, or both, and applies the matching workflow. |
 | [tufte&#8209;viz](design/tufte-viz/SKILL.md) | auto | Tufte's principles for charts: data-ink, no chartjunk, graphical integrity, small multiples. |
 | [wallpaper&#8209;upscale](design/wallpaper-upscale/SKILL.md) | `/wallpaper-upscale` | Image, thumbnail or video frame to high-res Mac wallpaper, upscaled locally on the Apple GPU. |
 
