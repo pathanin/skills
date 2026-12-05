@@ -59,7 +59,7 @@ Every non-content element is chrome. Chrome earns its presence only by:
 
 **Generalized:** Visual weight, size, and prominence should match actual importance. When they don't, the design makes false claims about what matters.
 
-**Design lie factor:**
+**Design lie factor** (a heuristic analogy to Tufte's lie factor, not something you can compute; judge it by comparing the order of prominence with the order of importance):
 ```
 Design Lie Factor = Visual prominence of element / Actual importance of element
 ```
@@ -118,7 +118,9 @@ Supporting context →  light gray, small
 Chrome/scaffolding →  barely visible — muted, thin, receding
 ```
 
-**The 1+1=3 effect:** Two elements of equal visual weight placed adjacent create a phantom third element — the implied boundary between them creates visual noise. Reduce one element's weight to suppress the effect.
+The bottom two rows still have a floor: supporting text keeps at least 4.5:1 contrast, and chrome that people need to see to operate the interface (input borders, focus rings, control boundaries) keeps at least 3:1 (WCAG 2.2 SC 1.4.3 and 1.4.11). "Barely visible" applies only to chrome nobody needs to find.
+
+**The 1+1=3 effect** (*Envisioning Information*, chapter 3): draw two black lines and a third shape appears, the bright white path between them. Every added mark multiplies the negative shapes around it, and most of that surplus activity is noise. Suppress it with fewer separators, lighter and thinner lines, and whitespace doing the separating.
 
 **Techniques:**
 - Gray as default; black for emphasis; color for encoding or critical alerts only
@@ -236,6 +238,48 @@ Chrome/scaffolding →  barely visible — muted, thin, receding
 
 ---
 
+## 11. Adjacent in Space, Not Stacked in Time
+
+**Origin:** Tufte's writing on interfaces (his 2008 iPhone analysis) and on slides (*Beautiful Evidence*, "The Cognitive Style of PowerPoint"). Both argue the same point: information that must be compared or understood together should sit side by side, not be split into a sequence the viewer has to remember.
+
+**Applied to interfaces:**
+- Content is the interface. Buttons, menus, toolbars and labels that manage the software rather than show content are computer administrative debris; keep them to the least space that stays usable.
+- Prefer a flat structure of dense, well-labeled content over a deep hierarchy of thin screens. Small screens tempt designers into stacked-up layers; resist it.
+- Tabs, accordions, carousels, wizard steps and modal drill-downs each hide something. Use them for detail that is rarely needed and never compared, not for the alternatives a decision rests on.
+- Tight words beat spacious icons. Users are better at handling dense content they care about than designers tend to assume.
+
+**Anti-pattern:** a plan comparison where each plan's details sit behind its own tab, so the user flips back and forth holding prices in memory.
+
+---
+
+## 12. The Smallest Effective Difference in UI
+
+**Origin:** *Visual Explanations*, chapter 4: make all visual distinctions as subtle as possible, but still clear and effective.
+
+**Applied to interfaces:** borders, dividers, card outlines, shadows, hover and selected states, focus indicators, zebra striping, badges. Each gets the faintest treatment that still reads clearly at the viewing distance and on the worst likely display. When structure, state and content are all emphasized, nothing is.
+
+**Floor:** "still clear and effective" means meeting the contrast minimums above. A selected state that only the designer can see fails this principle; so does a focus ring tuned to near-invisibility.
+
+---
+
+## 13. Presentations
+
+**Origin:** *Beautiful Evidence*, "The Cognitive Style of PowerPoint: Pitching Out Corrupts Within."
+
+**Tufte's critique of slideware:**
+- Low resolution: a slide shows little content, and a large share of its space goes to template chrome, bullets, frames and branding.
+- Sequential stacking: evidence spread across slides can't be compared; the viewer must remember what went before.
+- Bullet outlines: fragments without subjects or verbs hide how ideas relate, what causes what, and who is responsible. The Columbia shuttle review slides buried the critical warning, that conditions were far outside the test data, beneath a reassuring title several bullet levels up.
+- Thin content invites decoration, which makes the presentation more boring and invites more decoration.
+
+**What to do instead:**
+- For serious presentations, give the audience a high-resolution handout that puts words, numbers, graphics and images together, and let them read it.
+- Write in sentences. Keep lists for agendas, reminders and prompts.
+- Use projection for what paper can't carry: images, video, live demos.
+- When slides are required, make each one a self-contained argument: one assertion, with all the evidence needed to judge it in view.
+
+---
+
 ## Quick Reference: The Clarity Test
 
 For any designed surface, ask:
@@ -250,3 +294,5 @@ For any designed surface, ask:
 8. **Density:** Could this convey more in the same space? (Condense if possible)
 9. **Relationship:** Does it answer the user's most important relational question? (Surface it)
 10. **Mechanism:** Where causality matters, is the why visible? (Show it)
+11. **Adjacency:** Is anything the user must compare hidden behind tabs, steps, modals or separate slides? (Put it side by side)
+12. **Subtlety:** Is each piece of chrome at its smallest effective difference, and still above the contrast floor? (Tune it)

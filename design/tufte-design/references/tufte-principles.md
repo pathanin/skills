@@ -33,6 +33,8 @@ Lie Factor = Size of effect shown in graphic / Size of effect in data
 - Lie Factor = 1.0: Truthful
 - Lie Factor > 1.05 or < 0.95: Distortion
 
+**Size of effect is a percent change**, computed the same way for the drawing and for the data: (second value − first value) / first value. Measure the drawn sizes (bar length from the axis, area, line length) for the graphic, and use the numbers for the data. Tufte's example: fuel-economy standards rose from 18 to 27.5 mpg (+53%), but the lines drawn for them grew from 0.6 to 5.3 inches (+783%), a lie factor of 14.8. Don't divide one ratio by the other (5.3/0.6 vs. 27.5/18); that understates the distortion.
+
 **Six principles of graphical integrity:**
 1. Representation of numbers should be directly proportional to quantities represented
 2. Clear, detailed, thorough labeling defeats distortion
@@ -73,6 +75,10 @@ Data-Ink Ratio = Data-ink / Total ink used in graphic
 
 **The eraser test:** If you can erase something without losing data information, erase it.
 
+**"Within reason" is part of the rule.** Tufte's own wording is to maximize the data-ink ratio within reason, and his later books push back on thinness: to clarify, add detail; less is a bore. Empirical work agrees that the extreme end does not pay off. Maximizing data-ink has not been shown to improve reading accuracy (Kelly 1989; McGurgan 2015), readers prefer moderately framed bar charts to fully minimal ones (Inbar, Tractinsky & Meyer 2007), and embellished charts were understood as accurately as plain ones and remembered better, though background images behind data hurt (Bateman et al. 2010). So erase decoration and redundancy, but keep what readers use to decode: axes and tick labels when values must be read, faint gridlines for lookup, a legend when direct labels won't fit.
+
+**Tables for small data sets:** tables usually outperform graphics for about 20 numbers or fewer. A graphic earns its place when the data set is large or its pattern matters more than its values.
+
 ---
 
 ## 4. Chartjunk
@@ -90,6 +96,7 @@ Chartjunk is any visual element in a chart whose purpose is decorative rather th
 - Heavy grids compete with data
 - Grids should be muted or eliminated
 - If needed, use light gray or dotted lines
+- Muted is not invisible: a gridline readers rely on to read values needs at least 3:1 contrast against the background (WCAG 2.2 SC 1.4.11). If it can't meet that without dominating, drop it and label the values directly
 
 ### C. The Duck (self-promoting graphics)
 - Graphics that draw attention to their own design
@@ -175,17 +182,48 @@ Every graphical element should serve multiple purposes when possible.
 - Data > Labels > Annotations > Grids > Borders
 - Prominent elements should carry the most information
 
-**Color use:**
-- Use sparingly and purposefully
-- Ensure accessibility (colorblind-safe)
-- Gray as default, color for emphasis or encoding
-- Avoid "rainbow" color maps for sequential data
-
 **Typography:**
 - Clear, readable fonts
 - Appropriate sizing hierarchy
 - Horizontal text when possible
 - Labels close to data they describe
+- Text keeps at least 4.5:1 contrast with its background, including muted axis labels and captions (WCAG 2.2 SC 1.4.3)
+
+---
+
+## 9. Color and Information
+
+From *Envisioning Information*, chapter 5. The first principle is to avoid damage: above all, do no harm.
+
+**The four uses of color in information design:**
+1. **Label** (color as noun): distinguish categories, such as water from land
+2. **Measure** (color as quantity): encode an amount, such as altitude
+3. **Represent or imitate reality** (color as representation): rivers blue, forests green
+4. **Enliven or decorate** (color as beauty): a legitimate use, as long as it doesn't compete with the other three
+
+**Imhof's four rules**, which Tufte adopts from the Swiss cartographer Eduard Imhof:
+1. Pure, bright, strong colors are loud and unbearable over large adjacent areas, but extraordinary when used sparingly on or between dull background tones.
+2. Light, bright colors mixed with white, placed next to each other, usually look unpleasant, especially over large areas.
+3. Large background or base areas should do their work quietly, muted, grayish or neutral, so that small bright areas stand out. Tufte calls gray one of the most versatile colors for this reason.
+4. Two or more large enclosed areas in different colors make a picture fall apart. Unity comes from repeating each area's colors in the other, scattered like islands.
+
+**Translation for charts and screens:**
+- Neutral or muted fields; saturated color only on the small marks that matter (the current value, the anomaly, the selected series)
+- Don't fill large regions with strong hues; tint them lightly if they must be distinguished
+- Avoid rainbow color maps for sequential data; use one hue varying in lightness, or a diverging scale around a meaningful midpoint
+- Don't carry meaning by hue alone: pair color with position, a label, or a shape so readers with a color-vision deficiency get the same information
+
+---
+
+## 10. The Smallest Effective Difference
+
+From *Visual Explanations*, chapter 4. Tufte's statement: "Make all visual distinctions as subtle as possible, but still clear and effective."
+
+**Where it applies:** the secondary and structural elements of a display: arrows, pointer lines, tick marks, scales, grids, rules, underlines, frames, boxes, legends, highlights, shadows and fills.
+
+**Why:** muted secondary elements reduce clutter and let the primary information stand out. Minimal contrast of structure against background produces a hierarchy of quiet background, calm structure, and notable content. When everything is emphasized, nothing is. Small differences also allow more differences to be shown.
+
+**Limit:** "as subtle as possible" stops at "still clear and effective," and on screens at the WCAG contrast floors above.
 
 ---
 
@@ -200,3 +238,5 @@ For any visualization, ask:
 5. **Comparison:** Can the viewer easily compare data elements? (Enable it)
 6. **Density:** Could this show more data in the same space? (Condense)
 7. **Context:** Is all necessary context provided? (Labels, sources, scales)
+8. **Color:** Does each color label, measure, or represent something, with strong color kept to small areas? (Imhof)
+9. **Subtlety:** Is every secondary element at its smallest effective difference, and still legible?

@@ -125,15 +125,15 @@ When the chart arrives as an image, read values, labels, and colors at full reso
 
 This skill decides *which* chart and *what it emphasizes*. It has no ink-level cleanup pass and will not make the result look finished. Once the four context facts have produced an encoding, hand off:
 
-- **`tufte-viz`** — run its eraser and collision tests *inside* the encoding chosen here, to strip duplicate ink and catch text that overlaps data.
-- **`tufte-clarity`** — for the slide, page, or dashboard *around* the chart. Not for the chart.
+- **`tufte-design` Part B** — run its eraser and collision tests *inside* the encoding chosen here, to strip duplicate ink and catch text that overlaps data.
+- **`tufte-design` Part A** — for the slide, page, or dashboard *around* the chart. Not for the chart.
 
-**Run in that order; it does not commute.** `tufte-viz` optimizes a chart against its own checklist, not against a question. Applied first, it splits a stacked bar into small multiples that read beautifully and no longer show the totals the reader came for.
+**Run in that order; it does not commute.** Part B optimizes a chart against its own checklist, not against a question. Applied first, it splits a stacked bar into small multiples that read beautifully and no longer show the totals the reader came for.
 
 Its defaults will also try to reverse decisions made here on purpose. Accept a cleanup only when it leaves the answer to the stated question unchanged; reject it when it undoes something traceable to a named context fact. Recurring cases:
 
-- **Grayscale-by-default** reverses emphasis that a fixed-message static chart earned, and collapses series that need hue separation to stay countable.
+- **Muted-by-default color** (Imhof's quiet fields, strong color only on small marks) reverses emphasis that a fixed-message static chart earned, and collapses series that need hue separation to stay countable.
 - **The eraser test on axes** reverses a shared scale that a refreshing dashboard or a cross-panel comparison depends on.
 - **Range-frames** are a genuine win on static data, and wrong on a monitoring view — the frame's endpoints move on every refresh, which is the instability the axis was kept to prevent.
 
-Cleanup that changes what the chart answers is not cleanup. Neither sibling checks color-vision safety; that stays this skill's job.
+Cleanup that changes what the chart answers is not cleanup. `tufte-design` sets contrast floors and forbids carrying meaning by hue alone, but it doesn't validate a palette for color-vision deficiency; that stays this skill's job.

@@ -190,7 +190,7 @@ Three conditions:
 
 ## Craft baseline
 
-Generic visual-craft rules. These matter, but they are not what distinguishes mobile work — apply them quickly and defer to the sibling skill `tufte-clarity` for the underlying principle when a judgment call is contested. Tag all of these `[C]` in Review output.
+Generic visual-craft rules. These matter, but they are not what distinguishes mobile work — apply them quickly and defer to the sibling skill `tufte-design` (Part A) for the underlying principle when a judgment call is contested. Tag all of these `[C]` in Review output.
 
 - **One margin, held screen-wide.** Pick 16/20/24 and align every text block, icon, price, and section to it. Users don't consciously notice misalignment; they feel the screen as less trustworthy.
 - **One type family.** Build hierarchy from size, weight, color, and line-height — not from a second font.
@@ -238,5 +238,5 @@ Rules here are not equally grounded. Say which kind you are invoking when a find
 
 ## Related skills
 
-- `tufte-clarity` — the general information-design principles behind the craft baseline (signal-to-chrome, duplicate encoding, visual hierarchy, necessity test).
+- `tufte-design` (Part A) — the general information-design principles behind the craft baseline (signal-to-chrome, duplicate encoding, visual hierarchy, necessity test).
 - `dashboard-design` — data-dense product UIs: tables, list views, metrics, progressive disclosure.

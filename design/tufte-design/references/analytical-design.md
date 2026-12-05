@@ -1,6 +1,6 @@
 # Analytical Design, Sparklines, and Layering
 
-Extends `tufte-principles.md` with material from *Envisioning Information* (1990), *Visual Explanations* (1997), and *Beautiful Evidence* (2006).
+Extends `tufte-principles.md` with material from *Envisioning Information* (1990), *Visual Explanations* (1997), and *Beautiful Evidence* (2006). The range-frame and dot-dash plot in section 6 come from the first book, *The Visual Display of Quantitative Information* (1983), chapter 6.
 
 ---
 
@@ -32,20 +32,20 @@ From *Beautiful Evidence*. The most actionable framework Tufte produced — appl
 
 ## 2. Sparklines
 
-Word-sized, data-intense graphics. Tufte's signature *Beautiful Evidence* invention.
+*Beautiful Evidence*, "Sparklines: Intense, Simple, Word-Sized Graphics." Tufte defines a sparkline as a small, intense, simple, word-sized graphic with typographic resolution: it can go anywhere a word or number can.
 
 **Defining properties:**
-- Typographic resolution — sized like text, embedded inline with prose or tables
-- No axes, no labels, no decoration
-- Endpoints often marked (start/end values, or min/max)
-- Reveals shape, trend, variability at a glance
+- Typographic resolution — sized like a word, embedded in prose, tables, and lists
+- No frames, axes, or gridlines; context comes from the surrounding words and numbers
+- Reveals shape, trend, variability at a glance; approximately right rather than exactly wrong
 
-**Design rules:**
-- Height ≈ x-height of surrounding text (~14-20px)
-- Length ≈ a word or short phrase
-- Use a single red/colored dot to flag a key point (current value, anomaly)
-- Pair with the most recent numeric value: `120 ▁▂▃▅▇▇▆▅ 132`
-- Stack in tables so eyes can scan vertically
+**Design rules (from Tufte's book and his sparkline notes):**
+- Size it like a word: in his table example a sparkline runs about 14 letterspaces. Its height is the line of text it sits in.
+- Add context as a gray band showing the normal range, so readings above or below normal show at a glance without an axis.
+- Mark only a few points with modest color, such as the first and last values, or the low and high. Keep highlight color restrained; sparklines must not become stoplight charts.
+- Pair with the numbers that matter, usually the latest value: `120 ▁▂▃▅▇▇▆▅ 132`
+- Make it lumpy: choose the aspect ratio so the line is neither spiky nor flat. Graphics should be somewhat longer than tall, and the aspect ratio partly data-driven.
+- Stack sparklines in tables so the eye compares rows vertically; many sparklines on one page sit side by side in space rather than spread across screens.
 
 **When to use:**
 - Dashboards with many metrics (one row per metric: name | sparkline | current | delta)
@@ -128,17 +128,17 @@ Tufte's signature reinventions of standard chart elements. Direct applications o
 
 From *Visual Explanations*.
 
-**Confections:** assemblages of disparate visual elements (images, maps, text, diagrams) into a single explanatory composition. Examples: Minard's Napoleon march, Snow's cholera map, exploded technical illustrations. They work when each element serves the argument.
+**Confections** (*Visual Explanations*, chapter 7): an assembly of many visual events, selected from different streams of story and juxtaposed on one flat surface. Confections illustrate an argument, present and enforce visual comparisons, and combine the real with the imagined. Tufte's examples include allegorical title pages, Pugin's comparative plate of old and new architecture, and illustrated visual lists and catalogues. They work when every element serves the argument.
 
 **Parallelism:** repetition of visual structure to enable comparison — small multiples are one form, but parallelism extends to side-by-side maps, before/after states, repeated annotation styles.
 
-**Narrative graphics of space and time:** combine spatial and temporal dimensions in one frame. Minard's Napoleon graphic encodes troop size, geography, direction, temperature, and time simultaneously.
+**Narrative graphics of space and time** (*Envisioning Information*, chapter 6; Minard first appears in *The Visual Display of Quantitative Information*): combine spatial and temporal dimensions in one frame. Minard's map of Napoleon's 1812 campaign encodes army size, geography, direction of movement, temperature, and time at once. It is a narrative graphic, not a confection.
 
 ---
 
 ## 8. Cause and Effect
 
-From *Visual Explanations*. Causality is hard to visualize because it requires showing both the variables and the mechanism linking them.
+From *Visual Explanations*, chapter 2, "Visual and Statistical Thinking: Displays of Evidence for Making Decisions," which sets John Snow's 1854 cholera map beside the Challenger launch decision. Causality is hard to visualize because it requires showing both the variables and the mechanism linking them.
 
 **Techniques:**
 - Show the intervention and the response in the same frame
@@ -147,6 +147,47 @@ From *Visual Explanations*. Causality is hard to visualize because it requires s
 - Pair the data display with a process diagram showing the proposed cause
 
 **Worked example:** Challenger O-ring decision. The available data, plotted against temperature, showed catastrophic risk — but the engineers presented it in a way that hid the causal relationship. Tufte's redesign makes the causality unavoidable.
+
+---
+
+## 9. Links and Causal Arrows
+
+From *Beautiful Evidence*, "Links and Causal Arrows: Ambiguity in Action." Lines and arrows in diagrams (flowcharts, architecture sketches, org charts, causal models) are often the vaguest marks on the page: one generic arrow stands for "causes," "calls," "precedes," "contains," and "is related to."
+
+**Guidance:**
+- A link should say something specific: what flows or acts along it, when and how it operates, its strength and persistence, and how credible the evidence for it is.
+- Use identical links only where identical processes operate. If two arrows mean different things, make them look different and label what each means.
+- Label links directly on the line where the meaning isn't obvious, rather than in a distant legend.
+- Treat the links as evidence too: an arrow asserts a relationship, and an unsupported arrow is an unsupported claim.
+
+---
+
+## 10. Mapped Pictures
+
+From *Beautiful Evidence*, "Mapped Pictures: Images as Evidence and Explanation." Galileo's drawings of Jupiter's moons became quantitative evidence because they carried observation times, labels, and distances in a stated unit.
+
+**Guidance for screenshots, photos, renders, and diagrams of physical things:**
+- Add a scale, labels on the parts that matter, and the time or condition of capture.
+- Annotate directly on the image with leader lines rather than with a numbered key elsewhere.
+- An image without scale or annotation reads as decoration or advertising; the same image with them reads as evidence.
+
+---
+
+## 11. Corruption in Evidence Presentations
+
+From *Beautiful Evidence*, "Corruption in Evidence Presentations: Effects Without Causes, Cherry Picking, Overreaching, Chartjunk, and the Rage to Conclude." The checks a reader or reviewer should run on any presentation of evidence:
+
+- **Effects without causes:** outcomes stated with no agent or mechanism. Passive voice and bullet outlines make this easy ("revenue will be accelerated"). Say who will do what, how, when, and where.
+- **Cherry-picking:** a time window, subset, or baseline chosen to make the point. Ask what the full range shows and how the evidence was selected.
+- **Overreaching:** a conclusion that goes beyond what the data can support, such as a general claim from a narrow sample.
+- **Chartjunk:** decoration that distracts from or distorts the evidence.
+- **The rage to conclude:** seeing patterns in noise.
+
+Tufte also warns against premature skepticism: many presentations are not corrupt, so raise these as questions to check, not accusations.
+
+**Two later checks** (from Tufte's 2013 notes on statistical graphics, not the book):
+- **Random comparison:** set the observed display beside versions regenerated from random data. If they look alike, the pattern isn't established.
+- **Documentation box:** give each statistical display a short record of the data source, where the data lives, who did the analysis, and whether the analysis was specified in advance. It makes cherry-picking harder to hide.
 
 ---
 
@@ -161,3 +202,6 @@ After applying the standard 7-question test in `tufte-principles.md`, add:
 12. **Documentation:** Can a stranger evaluate the evidence (sources, scales, authorship)?
 13. **Layering:** Do important elements dominate; do secondary elements recede?
 14. **Micro/macro:** Does the display reward both a glance and a close read?
+15. **Links:** Does every line or arrow in a diagram say what it means, with different meanings drawn differently?
+16. **Images:** Do pictures used as evidence carry a scale, labels, and the time of capture?
+17. **Corruption:** Could the window, subset, or baseline have been chosen to make the point? Is any effect stated without a cause?
