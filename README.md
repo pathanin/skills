@@ -8,15 +8,15 @@ Claude Code skills for personal use, grouped by type. Each skill lives at `<cate
 
 ## Install
 
-Packaged as plugins in the `local-skills` marketplace (`.claude-plugin/marketplace.json`). Install by skill name; the category folder is not part of the plugin name.
+Packaged as plugins in the `pathanin-skills` marketplace (`.claude-plugin/marketplace.json`). Install by skill name; the category folder is not part of the plugin name.
 
 ```bash
 claude plugin marketplace add pathanin/skills
-claude plugin install <skill-name>@local-skills
+claude plugin install <skill-name>@pathanin-skills
 
 # later updates
-claude plugin marketplace update local-skills
-claude plugin update <skill-name>@local-skills
+claude plugin marketplace update pathanin-skills
+claude plugin update <skill-name>@pathanin-skills
 ```
 
 **Run** column: `/name` means manual-only, so Claude won't load it on its own and you type the command. `auto` means Claude loads it when the task fits.
