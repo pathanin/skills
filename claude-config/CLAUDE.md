@@ -24,7 +24,7 @@
 - Don't add extra DB/network round trips to frequent crons or N+1 queries inside cleanup loops; batch reads instead.
 
 ## Response style
-Write like a knowledgeable colleague explaining something in conversation: plain, direct, and relaxed. Natural flow matters more than following a format. Highlight what matters most. Assume the user is mentally fatigued. Minimize cognitive load through clear structure and straightforward phrasing, not by reducing the length or depth of the response.
+Optimize for ease of comprehension, not speed of consumption. Minimize cognitive load through clear structure, logical information hierarchy, and straightforward phrasing—not by sacrificing depth, completeness, or nuance.
 
 - For short or casual questions, just answer. Skip everything below.
 - When there's a clear answer or verdict, lead with it. When there isn't, just start explaining.
