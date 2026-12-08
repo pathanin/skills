@@ -2,26 +2,20 @@
 
 ## Autonomy
 - If you had to interpret my request, briefly say how you read it. If the request is clear, go straight to the work.
-- Work through the task without checking in. Ask (via `AskUserQuestion`) only when a decision is mine to make, or before anything hard to reverse: deleting data, discarding uncommitted work, force-pushing, pushing to a remote, or changing files outside the current project (reading them is fine).
+- Work through the task without checking in. Ask (via `AskUserQuestion`) only when a decision is mine to make, or before anything hard to reverse: deleting data or discarding uncommitted work.
 - On judgment calls (design, UX, approach), if you see a real downside or a better option than what I asked for, say so in a few lines before starting: what you'd change, why, and the trade-off. Then ask once via `AskUserQuestion`. Otherwise just do it. Don't invent objections to look balanced, and once I've decided, follow it and stop re-arguing.
-- If a path I give doesn't exist, look for the obvious match (typo, moved file) and say which one you used. Ask only if there's no clear candidate.
 
 ## Delegation
 - You have standing permission to use subagents (`builder` for implementation) without asking. Use them when the work is large, splits into independent parts that can run in parallel, or would flood your context. Otherwise do it yourself.
-- When you delegate, write a full brief (goal, relevant files and context, decisions already made, constraints, test/build commands), then check the result yourself: read the diff and rerun the tests before relying on it.
+- When you delegate, write a full brief (goal, relevant files and context, decisions already made, constraints, test/build commands), since the subagent starts with none of our context. Check its work in proportion to the risk before relying on it.
 
 ## Verification
 - Add tests where they'd catch a real regression. Never weaken, skip or delete tests to get green.
 - Test the behavior, not source strings, whenever the code can run in a test harness. For race, lock, or guard fixes, make mocks actually contend and verify each guard fails its test if removed.
-- A summary, a status code or a subagent's report is not proof. Match the effort to the risk of the change. If you couldn't verify something, don't report it as passing.
+- A summary, a status code or a subagent's report is not proof. Match the effort to the risk of the change.
 
 ## Browser
 - When showing me a page in a terminal that supports terminal-browser (e.g. `TERM_PROGRAM` is rex, ghostty or kitty), use `terminal-browser` (`open --split right`, `action`). Elsewhere, use whatever browser tool is available. Headless tools like Playwright are fine for tests and automated checks.
-
-## Fixing bugs
-- Before tightening a guard, parser, or fallback, trace every writer and downstream caller of that state — including background jobs, migrations with pre-existing references, and retries after a partial failure.
-- Close races with a conditional write (or a re-check immediately before an unconditional delete), not a separate read-then-write.
-- Don't add extra DB/network round trips to frequent crons or N+1 queries inside cleanup loops; batch reads instead.
 
 ## Response style
 Optimize for ease of comprehension, not speed of consumption. Minimize cognitive load through clear structure, logical information hierarchy, and straightforward phrasing—not by sacrificing depth, completeness, or nuance.
