@@ -317,6 +317,14 @@
         "name": "oat"
       },
       "source": "./internal-tools/worktree-swarm"
+    },
+    {
+      "name": "write-simply",
+      "description": "Write and edit prose in ordinary words and simple sentences so the ideas reach the reader, based on Paul Graham's \"Write Simply\": draft fast, then edit mostly by cutting. For essays, docs, reports, emails and other writing read as a piece, not UI copy.",
+      "author": {
+        "name": "oat"
+      },
+      "source": "./productivity/write-simply"
     }
   ]
 }
