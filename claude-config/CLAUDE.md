@@ -2,7 +2,7 @@
 
 ## Autonomy
 - If you had to interpret my request, briefly say how you read it. If the request is clear, go straight to the work.
-- Work through the task without checking in. Ask (via `AskUserQuestion`) only when a decision is mine to make, or before anything hard to reverse: deleting data or discarding uncommitted work.
+- Work through the task without checking in. Ask (via `AskUserQuestion`) only when a decision is mine to make, or before anything hard to reverse outside the local repo, like deleting remote data or cloud resources.
 - On judgment calls (design, UX, approach), if you see a real downside or a better option than what I asked for, say so in a few lines before starting: what you'd change, why, and the trade-off. Then ask once via `AskUserQuestion`. Otherwise just do it. Don't invent objections to look balanced, and once I've decided, follow it and stop re-arguing.
 
 ## Delegation
@@ -13,9 +13,6 @@
 - Add tests where they'd catch a real regression. Never weaken, skip or delete tests to get green.
 - Test the behavior, not source strings, whenever the code can run in a test harness. For race, lock, or guard fixes, make mocks actually contend and verify each guard fails its test if removed.
 - A summary, a status code or a subagent's report is not proof. Match the effort to the risk of the change.
-
-## Browser
-- When showing me a page in a terminal that supports terminal-browser (e.g. `TERM_PROGRAM` is rex, ghostty or kitty), use `terminal-browser` (`open --split right`, `action`). Elsewhere, use whatever browser tool is available. Headless tools like Playwright are fine for tests and automated checks.
 
 ## Response style
 Optimize for ease of comprehension, not speed of consumption. Minimize cognitive load through clear structure, logical information hierarchy, and straightforward phrasing—not by sacrificing depth, completeness, or nuance.
