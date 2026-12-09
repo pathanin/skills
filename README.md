@@ -58,7 +58,7 @@ claude plugin update <skill-name>@pathanin-skills
 | [translate&#8209;to&#8209;thai](productivity/translate-to-thai/SKILL.md) | auto | Natural Thai translation that keeps technical terms and product names in English. |
 | [why&#8209;chain](productivity/why-chain/SKILL.md) | `/why-chain` | Asks why until it reaches the root cause behind a request, rebuilds the fix from there, and tests the root before building. |
 | [winter&#8209;cut](productivity/winter-cut/SKILL.md) | auto | Cuts a video to one person's screen time, frame-accurate: copies untouched footage, re-encodes only cut edges, keeps her voice from being chopped, verifies the result. |
-| [write&#8209;simply](productivity/write-simply/SKILL.md) | auto | Essays, docs, reports and emails in ordinary words and simple sentences, from Paul Graham's "Write Simply": draft fast, edit mostly by cutting, and restate each paragraph plainly to catch the ones that say nothing. |
+| [write&#8209;simply](productivity/write-simply/SKILL.md) | auto | Essays, docs, reports and emails in ordinary words and simple sentences, from Paul Graham's "Write Simply": draft fast, edit at length (much of it cutting), and restate each paragraph plainly to catch the ones that say nothing. |
 
 ## internal-tools
 
